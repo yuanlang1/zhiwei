@@ -1,0 +1,60 @@
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - chroma_storage:/data
+
+  backend:
+    profiles: [server]
+    build: .
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      CHROMA_HOST: chroma
+      COOKIE_SECURE: "true"
+    command: ["sh", "-c", "python -m app.manage migrate && exec uvicorn app.main:app --host 0.0.0.0 --port 2024"]
+    volumes:
+      - application_data:/data
+    depends_on:
+      - chroma
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:2024/health').close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  worker:
+    profiles: [server]
+    build: .
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      CHROMA_HOST: chroma
+    command: ["python", "-m", "app.worker"]
+    volumes:
+      - application_data:/data
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  frontend:
+    profiles: [server]
+    build: ../fronted
+
+  nginx:
+    profiles: [server]
+    image: nginx:stable-alpine
+    ports:
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${ZHIWEI_TLS_DIR:-./deploy/tls}:/etc/nginx/tls:ro
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  chroma_storage:
+  application_data:

@@ -1,0 +1,119 @@
+.admin-shell {
+  font-variant-numeric: tabular-nums;
+}
+.admin-shell button:not(:disabled) {
+  cursor: pointer;
+}
+.admin-shell .panel {
+  background: white;
+  border: 1px solid #dde6e4;
+  border-radius: 14px;
+}
+.admin-shell .panel h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.admin-shell table {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.admin-shell th {
+  background: #f7f9f9;
+  color: #54686a;
+  font-weight: 500;
+  font-size: 13px;
+}
+.admin-shell th,
+.admin-shell td {
+  padding: 15px 18px;
+  border-bottom: 1px solid #ebefee;
+}
+.admin-shell tbody tr:hover {
+  background: #fafcfc;
+}
+.admin-shell td:first-child {
+  font-weight: 500;
+}
+.admin-shell td button {
+  margin-right: 14px;
+  color: #22655e;
+  font-weight: 500;
+}
+.admin-shell td button:last-child {
+  margin-right: 0;
+}
+.admin-shell td button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.admin-shell td button:disabled {
+  opacity: 0.45;
+  text-decoration: none;
+}
+.admin-shell td button.danger {
+  color: #b44235;
+}
+.admin-shell select {
+  padding: 7px 12px;
+  border: 1px solid #dde6e4;
+  border-radius: 7px;
+  background: white;
+  font-size: 14px;
+}
+.admin-shell .long {
+  display: block;
+  white-space: normal;
+  min-width: 100px;
+  max-width: 220px;
+  overflow-wrap: anywhere;
+}
+.admin-shell .muted {
+  display: block;
+  margin-top: 4px;
+  color: #66777a;
+  font-size: 12px;
+  font-weight: 400;
+}
+@media (width < 768px) {
+  .admin-shell table,
+  .admin-shell tbody,
+  .admin-shell tr {
+    display: block;
+  }
+  .admin-shell thead {
+    display: none;
+  }
+  .admin-shell tbody tr {
+    padding: 12px 18px;
+    border-top: 1px solid #dde6e4;
+  }
+  .admin-shell td {
+    position: relative;
+    display: block;
+    padding: 5px 0 5px 100px;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .admin-shell td::before {
+    position: absolute;
+    left: 0;
+    content: attr(data-label);
+    color: #54686a;
+    font-weight: 400;
+    font-size: 13px;
+  }
+  .admin-shell td:has(button) {
+    padding-left: 0;
+    margin-top: 6px;
+    border-top: 1px dashed #e2eae8;
+  }
+  .admin-shell td:has(button)::before {
+    content: none;
+  }
+  .admin-shell td button {
+    padding: 8px 0;
+  }
+}
